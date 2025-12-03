@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eco-Challenge Day — Web App</title>
+  <meta name="description" content="Giornata di mini-sfide sostenibili: Differenzia-Run, Riciclo Creativo, Spreco Zero e altro. Organizza squadre, tieni il punteggio e divertiti!" />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#48bb78;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#071026 0%, #071827 60%);color:#e6eef6;min-height:100vh;}
+    header{display:flex;gap:18px;align-items:center;padding:22px 24px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .brand{font-weight:700;font-size:18px;letter-spacing:0.2px}
+    main{max-width:1100px;margin:20px auto;padding:16px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:18px;box-shadow:0 6px 20px rgba(3,10,18,0.6)}
+    h1{margin:0 0 8px 0;font-size:26px}
+    p.lead{color:var(--muted);margin-top:0}
+    .cta{display:flex;gap:10px;margin-top:12px}
+    button{background:var(--accent);color:#02221a;border:0;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:10px 14px;border-radius:10px}
+
+    /* illustration */
+    .illustration{display:flex;justify-content:center;align-items:center}
+    .image-wrap{width:100%;height:320px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#072238,#04304b);display:flex;justify-content:center;align-items:center}
+
+    /* layout lower */
+    .grid-3{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    .stations{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .station{padding:12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* scoreboard */
+    .scoreboard{display:flex;flex-direction:column;gap:10px}
+    .team-row{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
+    .team-color{width:12px;height:12px;border-radius:4px;margin-right:8px}
+    .controls{display:flex;gap:8px}
+    input[type="text"]{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .muted{color:var(--muted);font-size:13px}
+
+    footer{max-width:1100px;margin:18px auto;padding:8px 16px;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:940px){
+      .hero{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .stations{grid-template-columns:1fr}
+      .image-wrap{height:220px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <!-- LOGO: green leaf + rocket style -->
+      <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+        <rect width="64" height="64" rx="12" fill="#0b1220"/>
+        <g transform="translate(8 8)">
+          <path d="M10 28c8-12 22-16 28-12-2 4-6 8-12 10-6 2-12 6-16 10-1-2-1-9 0-8z" fill="#48bb78"/>
+          <circle cx="36" cy="4" r="4" fill="#9ae6b4"/>
+        </g>
+      </svg>
+      <div>
+        <div class="brand">Eco-Challenge Day</div>
+        <div class="small">Mini-sfide sostenibili — divertimento & apprendimento</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero card">
+      <div>
+        <h1>🌱 ECO-CHALLENGE DAY</h1>
+        <p class="lead">Una giornata piena di mini-sfide sulla sostenibilità: gare tra squadre, risate, apprendimento pratico e un po' di casino sano — tutto senza annoiarsi.</p>
+
+        <div class="card" style="margin-top:12px">
+          <strong>Perché farlo?</strong>
+          <p class="small">Per dimostrare che essere sostenibili non è roba da adulti seriosi: è pratico, social, e divertente. Impari facendo, muovendoti e ridendo con gli amici.</p>
+        </div>
+
+        <div class="cta">
+          <button id="startEvent">Avvia demo</button>
+          <button class="ghost" id="downloadBtn">Scarica index.html</button>
+        </div>
+
+        <div style="margin-top:16px" class="card small">
+          <strong>Stazioni principali</strong>
+          <ul style="margin:8px 0 0 18px">
+            <li>♻️ Differenzia-Run — percorso a tempo, butta nel bidone giusto</li>
+            <li>🎨 Riciclo Creativo Express — crea qualcosa di folle con scarti</li>
+            <li>🛒 Spreco Zero Challenge — fai la spesa sostenibile</li>
+            <li>💡 Eco-Quiz Speedrun — domande rapide, cervello in fiamme</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="illustration card">
+        <div class="image-wrap" aria-hidden>
+          <!-- simple inline SVG illustration instead of external image -->
+          <svg width="320" height="280" viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="280" rx="12" fill="url(#g)"/>
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#06304a" />
+                <stop offset="1" stop-color="#073244" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(24,24)">
+              <circle cx="40" cy="40" r="28" fill="#48bb78" opacity="0.12"/>
+              <rect x="110" y="18" width="140" height="12" rx="6" fill="#9ae6b4" opacity="0.12"/>
+              <g transform="translate(8,110)">
+                <rect x="0" y="0" width="240" height="120" rx="10" fill="#0b1220" opacity="0.35"/>
+                <text x="18" y="36" font-size="14" fill="#cfeee0">Differenzia-Run</text>
+                <text x="18" y="66" font-size="14" fill="#cfeee0">Riciclo Creativo</text>
+                <text x="18" y="96" font-size="14" fill="#cfeee0">Spreco Zero</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div>
+        <div class="card">
+          <h2 style="margin-top:0">Crea le squadre</h2>
+          <p class="small">Aggiungi team, assegna un colore e tieni il punteggio live. Ideale per eventi in piazza, scuole o feste aziendali.</p>
+
+          <div style="margin-top:12px" class="muted">Aggiungi team</div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <input id="teamName" type="text" placeholder="Nome squadra" />
+            <input id="teamColor" type="color" value="#48bb78" style="width:48px;padding:6px" />
+            <button id="addTeam">Aggiungi</button>
+          </div>
+
+          <div style="margin-top:12px" class="scoreboard" id="scoreboard">
+            <!-- team rows live here -->
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button id="resetScores" class="ghost">Reset Punteggi</button>
+            <button id="announceWinner">Annuncia vincitore</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin:0">Stazioni (toggle demo)</h3>
+          <div class="stations" style="margin-top:10px">
+            <div class="station">
+              <strong>♻️ Differenzia-Run</strong>
+              <div class="small">Percorso a tempo. Penalità per errori.</div>
+            </div>
+            <div class="station">
+              <strong>🎨 Riciclo Creativo</strong>
+              <div class="small">Crea oggetti in 15 minuti con scarti.</div>
+            </div>
+            <div class="station">
+              <strong>🛒 Spreco Zero</strong>
+              <div class="small">Simula una spesa intelligente.</div>
+            </div>
+            <div class="station">
+              <strong>💡 Eco-Quiz</strong>
+              <div class="small">Quiz a tempo, risposte veloci.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin-top:0">Pannello rapida</h3>
+          <p class="small">Usa questi strumenti per gestire l'evento live.</p>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+            <button id="startRound">Avvia Round (demo)</button>
+            <button id="showRules" class="ghost">Mostra regole rapide</button>
+            <button id="printCards" class="ghost">Stampa challenge card</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4 style="margin:0">Punteggi veloci</h4>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+            <button data-points="10" class="ghost pointBtn">+10</button>
+            <button data-points="5" class="ghost pointBtn">+5</button>
+            <button data-points="-5" class="ghost pointBtn">-5</button>
+          </div>
+          <div class="small" style="margin-top:10px">Seleziona una squadra prima di applicare i punti.</div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    Creato per "Eco-Challenge Day" — idea originale dell'organizzatore. Premi "Scarica index.html" per ottenere il file pronto.
+  </footer>
+
+  <script>
+    // Simple app logic without libraries — editable and lightweight
+    const scoreboardEl = document.getElementById('scoreboard');
+    const addTeamBtn = document.getElementById('addTeam');
+    const teamNameIn = document.getElementById('teamName');
+    const teamColorIn = document.getElementById('teamColor');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const startEvent = document.getElementById('startEvent');
+    const resetBtn = document.getElementById('resetScores');
+    const announceWinner = document.getElementById('announceWinner');
+
+    let teams = [];
+    let selectedTeam = null;
+
+    function renderTeams(){
+      scoreboardEl.innerHTML = '';
+      teams.forEach((t, idx) => {
+        const row = document.createElement('div');
+        row.className = 'team-row';
+        row.innerHTML = `
+          <div style="display:flex;align-items:center">
+            <div class="team-color" style="background:${t.color}"></div>
+            <div>
+              <div style="font-weight:700">${t.name}</div>
+              <div class="small">Punti: <span data-idx="${idx}" class="pts">${t.score}</span></div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="ghost selectTeam" data-idx="${idx}">Seleziona</button>
+            <button class="ghost addPoints" data-idx="${idx}" data-pts="5">+5</button>
+            <button class="ghost addPoints" data-idx="${idx}" data-pts="-5">-5</button>
+            <button class="ghost removeTeam" data-idx="${idx}">Elimina</button>
+          </div>
+        `;
+        scoreboardEl.appendChild(row);
+      });
+      attachRowEvents();
+    }
+
+    function attachRowEvents(){
+      document.querySelectorAll('.addPoints').forEach(btn=>{
+        btn.onclick = ()=>{
+          const i = +btn.dataset.idx;
+          const p = +btn.dataset.pts;
+          teams[i].score += p;
+          renderTeams();
+        }
+      });
+      document.querySelectorAll('.removeTeam').forEach(btn=>{
+        btn.onclick = ()=>{
+          const i = +btn.dataset.idx;
+          teams.splice(i,1);
+          if(selectedTeam===i) selectedTeam=null;
+          renderTeams();
+        }
+      });
+      document.querySelectorAll('.selectTeam').forEach(btn=>{
+        btn.onclick = ()=>{
+          selectedTeam = +btn.dataset.idx;
+          document.querySelectorAll('.team-row').forEach((r,ri)=>{
+            r.style.outline = (ri==selectedTeam)? '2px solid rgba(72,187,120,0.14)':'';
+          });
+        }
+      });
+    }
+
+    addTeamBtn.onclick = ()=>{
+      const name = teamNameIn.value.trim();
+      const color = teamColorIn.value;
+      if(!name) return alert('Inserisci un nome per la squadra');
+      teams.push({name, color, score:0});
+      teamNameIn.value='';
+      renderTeams();
+    }
+
+    document.querySelectorAll('.pointBtn').forEach(b=>{
+      b.onclick = ()=>{
+        const pts = +b.dataset.points;
+        if(selectedTeam===null){ alert('Seleziona prima una squadra'); return; }
+        teams[selectedTeam].score += pts;
+        renderTeams();
+      }
+    });
+
+    resetBtn.onclick = ()=>{
+      teams.forEach(t=>t.score=0);
+      renderTeams();
+    }
+
+    announceWinner.onclick = ()=>{
+      if(teams.length===0){ alert('Aggiungi almeno una squadra'); return; }
+      const sorted = [...teams].sort((a,b)=>b.score-a.score);
+      alert(`Vincitore: ${sorted[0].name} — ${sorted[0].score} punti! 🎉`);
+    }
+
+    // Demo start: animazione e suggerimenti
+    startEvent.onclick = ()=>{
+      alert('Demo avviata: prova ad aggiungere squadre e usare i bottoni +10/+5/-5 per simulare i punti!');
+    }
+
+    // Start round demo
+    document.getElementById('startRound').onclick = ()=>{
+      alert('Round demo: Differenzia-Run attivo! Cronometra 60s e dai +10 al vincitore.');
+    }
+
+    document.getElementById('showRules').onclick = ()=>{
+      alert('Regole rapide:\n- Ogni stazione dura 10-15 minuti max.\n- Errori in Differenzia-Run: -5 penalità.\n- Riciclo Creativo: creatività + collaborazione.');
+    }
+
+    // Print challenge cards (basic)
+    document.getElementById('printCards').onclick = ()=>{
+      const popup = window.open('', '_blank');
+      const html = `<!doctype html><html><head><meta charset=\"utf-8\"><title>Challenge Cards</title><style>body{font-family:Arial;padding:20px} .card{border:1px dashed #666;padding:12px;margin:10px;border-radius:8px}</style></head><body><h2>Challenge Cards</h2>` +
+        ['Differenzia-Run','Riciclo Creativo','Spreco Zero','Eco-Quiz'].map(c=>`<div class="card"><strong>${c}</strong><p>Descrizione rapida e suggerimenti per giudici.</p></div>`).join('') +
+        `</body></html>`;
+      popup.document.write(html);
+      popup.document.close();
+    }
+
+    // Download index.html content
+    downloadBtn.onclick = ()=>{
+      const content = `<!doctype html>\n${document.documentElement.outerHTML.replace(/`/g,'\\`')}`;
+      const blob = new Blob([content], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'index.html'; document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Simple persistence (optional)
+    window.addEventListener('load', ()=>{
+      const saved = localStorage.getItem('eco_teams');
+      if(saved){ try{ teams = JSON.parse(saved); renderTeams(); }catch(e){} }
+    });
+    window.addEventListener('beforeunload', ()=>{
+      localStorage.setItem('eco_teams', JSON.stringify(teams));
+    });
+
+  </script>
+</body>
+</html>
